@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ارائه رشته‌ها | محمد جواد پارسا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080d19;
+    --panel: #101a2b;
+    --blue: #2878ff;
+    --cyan: #38d9ff;
+    --text: #eef5ff;
+    --muted: #91a4bd;
+    --line: rgba(132,170,220,.16);
+    --green: #4ade80;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Vazirmatn, sans-serif;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 12% 18%,rgba(30,105,255,.18),transparent 36%),
+        radial-gradient(ellipse at 88% 82%,rgba(0,205,255,.10),transparent 34%);
+    pointer-events: none;
+}
+
+.topline {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg,var(--blue),var(--cyan));
+    width: 0;
+    z-index: 20;
+    transition: width .3s;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    padding: 70px 8vw 90px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: .4s ease;
+    overflow: auto;
+}
+
+.slide.active {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+
+.eyebrow {
+    color: var(--cyan);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+}
+
+h1 {
+    font-size: clamp(45px,7vw,85px);
+    line-height: 1.2;
+    margin: 0 0 20px;
+    font-weight: 900;
+}
+
+h2 {
+    font-size: clamp(30px,4vw,48px);
+    margin: 0 0 18px;
+    font-weight: 850;
+}
+
+h3 {
+    margin: 0 0 10px;
+    font-size: 19px;
+}
+
+p {
+    font-size: clamp(16px,1.6vw,20px);
+    line-height: 2;
+    color: #c5d3e6;
+    margin: 0;
+}
+
+.accent {
+    background: linear-gradient(90deg,#fff,var(--cyan),#5792ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.sub {
+    max-width: 760px;
+    color: var(--muted);
+}
+
+.heroTag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--line);
+    background: rgba(15,28,47,.75);
+    padding: 10px 16px;
+    border-radius: 999px;
+    color: #b9cde8;
+    font-size: 13px;
+    margin-bottom: 26px;
+    width: fit-content;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 15px var(--cyan);
+}
+
+.heroBottom {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin-top: 42px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.heroBottom span {
+    height: 1px;
+    width: 50px;
+    background: var(--cyan);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.card {
+    background: linear-gradient(145deg,rgba(18,31,51,.95),rgba(10,18,31,.94));
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 15px 50px rgba(0,0,0,.18);
+}
+
+.card p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+.icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: rgba(40,120,255,.16);
+    display: grid;
+    place-items: center;
+    color: var(--cyan);
+    font-size: 17px;
+    margin-bottom: 14px;
+}
+
+.example {
+    direction: ltr;
+    text-align: left;
+    background: #080e18;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-top: 15px;
+    color: #9be7ff;
+    font: 14px Consolas, monospace;
+    overflow: auto;
+}
+
+.pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.pill {
+    border: 1px solid rgba(56,217,255,.2);
+    background: rgba(30,90,160,.12);
+    padding: 8px 13px;
+    border-radius: 10px;
+    color: #bdeaff;
+    font-size: 13px;
+}
+
+.compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.compare .card {
+    min-height: 190px;
+}
+
+/* NAVIGATION */
+
+.nav {
+    position: fixed;
+    bottom: 20px;
+    left: 5vw;
+    right: 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 30;
+}
+
+.nav button {
+    border: 1px solid rgba(56,217,255,.35);
+    background: rgba(17,29,48,.9);
+    color: var(--text);
+    padding: 10px 20px;
+    border-radius: 12px;
+    font: 600 14px Vazirmatn;
+    cursor: pointer;
+}
+
+.counter {
+    font: 600 13px Consolas,monospace;
+    color: var(--muted);
+    direction: ltr;
+}
+
+/* CODE EDITOR */
+
+.codeSlide {
+    padding-top: 35px;
+    padding-bottom: 75px;
+    justify-content: flex-start;
+}
+
+.codeTitle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.codeTitle h2 {
+    font-size: 30px;
+    margin: 0;
+}
+
+.codeTitle small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.editorWrap {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 16px;
+    height: min(68vh,620px);
+    min-height: 400px;
+    direction: ltr;
+}
+
+.editor, .terminal {
+    border: 1px solid rgba(130,160,200,.22);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0b111b;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    box-shadow: 0 20px 55px rgba(0,0,0,.28);
+}
+
+.bar {
+    height: 42px;
+    flex-shrink: 0;
+    background: #111b2a;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    color: #9eb0c8;
+    font: 12px Consolas,monospace;
+}
+
+.dots {
+    display: flex;
+    gap: 6px;
+}
+
+.dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ff5f57;
+}
+
+.dots i:nth-child(2) { background: #febc2e; }
+.dots i:nth-child(3) { background: #28c840; }
+
+.editorBody {
+    display: flex;
+    overflow: auto;
+    flex: 1;
+    padding: 14px 0;
+    direction: ltr;
+    scrollbar-width: thin;
+    scrollbar-color: #31547c #0b111b;
+}
+
+.lines {
+    color: #53647b;
+    text-align: right;
+    padding: 0 13px 0 16px;
+    user-select: none;
+    font: 13px/1.72 Consolas,monospace;
+    border-right: 1px solid #1b2b40;
+    flex-shrink: 0;
+}
+
+pre {
+    margin: 0;
+    padding: 0 16px;
+    color: #d9e5f5;
+    font: 13px/1.72 Consolas,monospace;
+    white-space: pre;
+    tab-size: 4;
+}
+
+.kw { color: #c792ea; }
+.str { color: #c3e88d; }
+.fn { color: #82aaff; }
+.num { color: #f78c6c; }
+.var { color: #f07178; }
+
+/* TERMINAL */
+
+.terminal {
+    direction: ltr;
+}
+
+.termOut {
+    padding: 16px;
+    overflow-y: auto;
+    flex: 1;
+    color: #c7d6e8;
+    font: 13px/1.8 Consolas,monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    scrollbar-width: thin;
+    scrollbar-color: #31547c #0b111b;
+}
+
+.termOut .ok { color: var(--green); }
+.termOut .dim { color: #71839c; }
+
+.termInput {
+    display: flex;
+    gap: 8px;
+    border-top: 1px solid var(--line);
+    padding: 12px;
+    flex-shrink: 0;
+}
+
+.termInput input {
+    min-width: 0;
+    flex: 1;
+    background: #080e18;
+    border: 1px solid #26374e;
+    border-radius: 8px;
+    padding: 10px;
+    color: white;
+    font: 13px Consolas;
+    outline: none;
+}
+
+.termInput input:focus {
+    border-color: var(--cyan);
+}
+
+.termInput button, .run {
+    background: #1762d2;
+    border: 0;
+    color: white;
+    border-radius: 8px;
+    padding: 8px 15px;
+    font: 600 12px Vazirmatn;
+    cursor: pointer;
+}
+
+.termInput button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+@media(max-width:850px) {
+    .slide {
+        padding: 60px 6vw 85px;
+    }
+
+    .grid, .compare {
+        grid-template-columns: 1fr;
+    }
+
+    .editorWrap {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: 0;
+    }
+
+    .editor { height: 340px; }
+    .terminal { height: 260px; }
+
+    .codeSlide {
+        overflow: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topline" id="progress"></div>
+
+<!-- SLIDES -->
+
+<section class="slide active">
+    <div class="heroTag">
+        <span class="dot"></span>
+        UNIVERSITY PRESENTATION
+    </div>
+
+    <div class="eyebrow">JAVASCRIPT / STRING</div>
+
+    <h1>
+        <span class="accent">ارائه رشته‌ها</span>
+    </h1>
+
+    <p class="sub" style="font-size:clamp(22px,2.4vw,30px);color:#e1edff;font-weight:600">
+        محمد جواد پارسا
+    </p>
+
+    <div class="heroBottom">
+        <span></span>
+        JAVASCRIPT / STRINGS / PRACTICAL DEMO
+    </div>
+</section>
+
+<section class="slide">
+    <div class="eyebrow">01 / INTRODUCTION</div>
+
+    <h2>رشته‌ها چیست؟</h2>
+
+    <p>
+        رشته یا <b class="accent">String</b> نوعی داده برای نگهداری متن است.
+        متن می‌تواند شامل حروف، کلمات، اعداد، فاصله‌ها و علائم نگارشی باشد.
+    </p>
+
+    <div class="grid">
+        <div class="card">
+            <div class="icon">Aa</div>
+            <h3>متن و کلمات</h3>
+            <p>نام، نام خانوادگی، پیام و هر نوع محتوای متنی.</p>
+            <div class="example">"Hello World"</div>
+        </div>
+
+        <div class="card">
+            <div class="icon">#</div>
+            <h3>اعداد به شکل متن</h3>
+            <p>اگر عدد داخل کوتیشن قرار بگیرد، به‌عنوان رشته شناخته می‌شود، نه مقدار عددی.</p>
+            <div class="example">"12345"</div>
+        </div>
+    </div>
+
+    <div class="pills">
+        <span class="pill">Single Quotes ' '</span>
+        <span class="pill">Double Quotes " "</span>
+        <span class="pill">Backticks ` `</span>
+    </div>
+</section>
+
+<section class="slide">
+    <div class="eyebrow">02 / IN PROGRAMMING</div>
+
+    <h2>کاربرد رشته‌ها در برنامه‌نویسی</h2>
+
+    <p>
+        هر زمان بخواهیم اطلاعات متنی را ذخیره یا پردازش کنیم، از رشته‌ها استفاده می‌کنیم؛
+        مخصوصاً زمانی که قرار نیست روی مقدار، محاسبات ریاضی انجام دهیم.
+    </p>
+
+    <div class="grid">
+        <div class="card">
+            <div class="icon">01</div>
+            <h3>دریافت اطلاعات</h3>
+            <p>نام، نام کاربری، ایمیل و نشانی کاربر.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">02</div>
+            <h3>نمایش پیام</h3>
+            <p>پیام‌های برنامه، اعلان‌ها و متن خطاها.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">03</div>
+            <h3>جست‌وجو و پردازش</h3>
+            <p>پیدا کردن کلمه، حذف، جایگزینی و تغییر حروف.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">04</div>
+            <h3>اطلاعات عددی متنی</h3>
+            <p>مانند شماره تلفن یا کدملی که نباید با آن‌ها محاسبه ریاضی انجام دهیم.</p>
+        </div>
+    </div>
+</section>
+
+<section class="slide">
+    <div class="eyebrow">03 / REAL WORLD</div>
+
+    <h2>رشته‌ها در پروژه‌های واقعی</h2>
+
+    <p>
+        در پروژه‌های واقعی، بخش زیادی از داده‌هایی که بین کاربر، برنامه و سرور جابه‌جا می‌شوند،
+        ماهیت متنی دارند.
+    </p>
+
+    <div class="grid">
+        <div class="card">
+            <div class="icon">API</div>
+            <h3>ارتباط با API</h3>
+            <p>ارسال و دریافت اطلاعات متنی از سرور؛ البته API می‌تواند داده‌هایی مثل عدد، آرایه و آبجکت هم تبادل کند.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">[]</div>
+            <h3>آرایه‌ای از رشته‌ها</h3>
+            <p>برای نگهداری چند مقدار متنی، مثل فهرست مهارت‌ها یا دسته‌بندی‌ها.</p>
+            <div class="example">["JavaScript", "Python", "Java"]</div>
+        </div>
+
+        <div class="card">
+            <div class="icon">✉</div>
+            <h3>پیام و اعلان</h3>
+            <p>متن پیام‌ها، ایمیل‌ها، اعلان‌ها و پاسخ‌های برنامه.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⌕</div>
+            <h3>جست‌وجوی اطلاعات</h3>
+            <p>جست‌وجو و فیلتر محصولات، کاربران، مقاله‌ها و محتوا.</p>
+        </div>
+    </div>
+</section>
+
+<section class="slide">
+    <div class="eyebrow">04 / JAVASCRIPT VS C++</div>
+
+    <h2>تفاوت JavaScript و C++</h2>
+
+    <div class="compare">
+        <div class="card">
+            <div class="icon">⌘</div>
+            <h3>تفاوت‌های سینتکسی</h3>
+
+            <p>
+                در C++ هنگام تعریف متغیر معمولاً نوع داده را مشخص می‌کنیم؛
+                اما در JavaScript با let و const می‌توان متغیر را بدون نوشتن نوع داده تعریف کرد.
+            </p>
+
+            <div class="example">
+                C++: int age = 21;<br>
+                JS: let age = 21;
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="icon">⌁</div>
+            <h3>متدهای داخلی و کتابخانه‌ها</h3>
+
+            <p>
+                JavaScript متدهای داخلی مانند slice() و replace() دارد.
+                برای امکانات خارجی، کتابخانه را نصب و سپس با import وارد می‌کنیم.
+            </p>
+
+            <div
