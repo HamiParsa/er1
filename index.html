@@ -619,4 +619,575 @@ pre {
                 برای امکانات خارجی، کتابخانه را نصب و سپس با import وارد می‌کنیم.
             </p>
 
-            <div
+            <div class="example">
+                import { FaGithub } from "react-icons/fa";
+            </div>
+        </div>
+    </div>
+
+    <p style="font-size:14px;color:var(--muted);margin-top:18px">
+        در C++ نیز کتابخانه‌های استاندارد معمولاً با دستور #include در دسترس قرار می‌گیرند.
+    </p>
+</section>
+
+<section class="slide">
+    <div class="eyebrow">05 / TYPESCRIPT</div>
+
+    <h2>JavaScript و سیستم نوع‌دهی</h2>
+
+    <div class="grid">
+        <div class="card">
+            <div class="icon">JS</div>
+            <h3>نوع‌دهی پویا در JavaScript</h3>
+
+            <p>
+                لازم نیست نوع متغیر را هنگام تعریف مشخص کنیم؛
+                نوع آن می‌تواند در زمان اجرای برنامه تعیین شود و حتی تغییر کند.
+            </p>
+
+            <div class="example">
+                let value = 10;<br>
+                value = "Hello";
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="icon">TS</div>
+            <h3>چرا TypeScript؟</h3>
+
+            <p>
+                TypeScript امکان مشخص‌کردن نوع داده‌ها و شناسایی بسیاری از خطاها پیش از اجرای برنامه
+                را فراهم می‌کند؛ این موضوع در پروژه‌های بزرگ به خوانایی و نگهداری بهتر کد کمک می‌کند.
+            </p>
+
+            <div class="example">
+                let username: string = "Hami";
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CODE DEMO -->
+
+<section class="slide codeSlide">
+
+    <div class="codeTitle">
+        <div>
+            <div class="eyebrow">06 / LIVE DEMO</div>
+            <h2>String Manager</h2>
+        </div>
+
+        <small>↑ ↓ حرکت در کد | Space اسلاید بعدی</small>
+    </div>
+
+    <div class="editorWrap">
+
+        <div class="editor">
+
+            <div class="bar">
+                <span>string-manager.js</span>
+
+                <div class="dots">
+                    <i></i><i></i><i></i>
+                </div>
+            </div>
+
+            <div class="editorBody" id="editorBody">
+                <div class="lines" id="lineNums"></div>
+                <pre id="code"></pre>
+            </div>
+
+            <div class="bar">
+                <span>JavaScript</span>
+                <button class="run" id="run">▶ Run Code</button>
+            </div>
+
+        </div>
+
+        <div class="terminal">
+
+            <div class="bar">
+                <span>TERMINAL — OUTPUT</span>
+                <span>● connected</span>
+            </div>
+
+            <div class="termOut" id="output">
+                <span class="dim">Welcome to String Manager.</span>
+                <span class="dim">Baraye Shoroo Rooye Run Code Click Konid.</span>
+            </div>
+
+            <div class="termInput">
+                <input id="termInput" placeholder="Type input here..." disabled>
+                <button id="send" disabled>Send ↵</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="nav">
+    <button id="prev">→ قبلی</button>
+    <div class="counter" id="counter">01 / 07</div>
+    <button id="next">بعدی ←</button>
+</div>
+
+<script>
+
+/* SLIDE NAVIGATION */
+
+const slides = [...document.querySelectorAll('.slide')];
+
+let current = 0;
+
+const editorBody = document.getElementById('editorBody');
+
+function show(n) {
+
+    current = Math.max(0, Math.min(slides.length - 1, n));
+
+    slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === current);
+    });
+
+    document.getElementById('counter').textContent =
+        String(current + 1).padStart(2, '0') +
+        ' / ' +
+        String(slides.length).padStart(2, '0');
+
+    document.getElementById('progress').style.width =
+        ((current + 1) / slides.length * 100) + '%';
+}
+
+document.getElementById('next').onclick = () => show(current + 1);
+document.getElementById('prev').onclick = () => show(current - 1);
+
+document.addEventListener('keydown', e => {
+
+    // Arrow keys scroll code in demo slide
+    if (
+        current === slides.length - 1 &&
+        (e.key === 'ArrowUp' || e.key === 'ArrowDown') &&
+        !(e.target instanceof HTMLInputElement)
+    ) {
+        e.preventDefault();
+
+        editorBody.scrollBy({
+            top: e.key === 'ArrowDown' ? 60 : -60,
+            behavior: 'auto'
+        });
+
+        return;
+    }
+
+    // Next slide
+    if (e.key === 'ArrowLeft' || e.key === ' ') {
+        if (e.target instanceof HTMLInputElement && e.key === ' ') return;
+
+        e.preventDefault();
+        show(current + 1);
+    }
+
+    // Previous slide
+    if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        show(current - 1);
+    }
+});
+
+
+/* CODE DISPLAY */
+
+const source = `let str = prompt("Matn Avalie Ra Vared Konid:");
+let choice = "";
+
+while (choice != "0") {
+
+    choice = prompt(
+        "STRING MANAGER\\\\n\\\\n" +
+        "Reshte Feli: " + str + "\\\\n\\\\n" +
+        "1. Length\\\\n" +
+        "2. Search\\\\n" +
+        "3. Insert\\\\n" +
+        "4. Delete\\\\n" +
+        "5. Replace\\\\n" +
+        "6. Merge\\\\n" +
+        "7. Reverse\\\\n" +
+        "8. UpperCase\\\\n" +
+        "9. LowerCase\\\\n" +
+        "0. Exit\\\\n\\\\n" +
+        "Entekhab Shoma:"
+    );
+
+    switch (choice) {
+
+        case "1":
+            print("Tol-e Reshte: " + str.length);
+            break;
+
+        case "2": {
+            let word = prompt("Matn Morede Nazar:");
+            let index = str.indexOf(word);
+
+            if (index != -1) {
+                print("Mahal-e Peyda Shodan: " + index);
+            } else {
+                print("Kalame " + word + " Mojood Nist!");
+            }
+            break;
+        }
+
+        case "3": {
+            let newWord = prompt("Matn Jadid:");
+            let index = prompt("Mahal-e Ezafe:");
+
+            str = str.slice(0, index) + newWord + str.slice(index);
+
+            print("Reshte Jadid: " + str);
+            break;
+        }
+
+        case "4": {
+            let word = prompt("Matn Morede Nazar:");
+            str = str.replace(word, "");
+
+            print("Reshte Jadid: " + str);
+            break;
+        }
+
+        case "5": {
+            let oldWord = prompt("Matn Ghadimi:");
+            let newWord = prompt("Matn Jadid:");
+
+            str = str.replace(oldWord, newWord);
+
+            print("Reshte Jadid: " + str);
+            break;
+        }
+
+        case "6": {
+            let secondStr = prompt("Reshte Dovom:");
+            str = str + secondStr;
+
+            print("Reshte Jadid: " + str);
+            break;
+        }
+
+        case "7":
+            str = str.split("").reverse().join("");
+
+            print("Reshte Baraks: " + str);
+            break;
+
+        case "8":
+            str = str.toUpperCase();
+
+            print("Reshte Jadid: " + str);
+            break;
+
+        case "9":
+            str = str.toLowerCase();
+
+            print("Reshte Jadid: " + str);
+            break;
+
+        case "0":
+            print("Barname Baste Shod!");
+            break;
+
+        default:
+            print("Entekhab Namotabar Ast!");
+    }
+}`;
+
+function escapeHTML(s) {
+    return s
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
+function highlight(code) {
+
+    let x = escapeHTML(code);
+
+    x = x.replace(
+        /(".*?"|'.*?')/g,
+        '<span class="str">$1</span>'
+    );
+
+    x = x.replace(
+        /\b(let|while|switch|case|break|if|else|default)\b/g,
+        '<span class="kw">$1</span>'
+    );
+
+    x = x.replace(
+        /\b(prompt|print|indexOf|slice|replace|split|reverse|join|toUpperCase|toLowerCase)\b/g,
+        '<span class="fn">$1</span>'
+    );
+
+    x = x.replace(
+        /\b(-?\d+)\b/g,
+        '<span class="num">$1</span>'
+    );
+
+    return x;
+}
+
+document.getElementById('code').innerHTML = highlight(source);
+
+document.getElementById('lineNums').innerHTML =
+    source.split('\n').map((_, i) => i + 1).join('<br>');
+
+
+/* TERMINAL */
+
+const out = document.getElementById('output');
+const input = document.getElementById('termInput');
+const send = document.getElementById('send');
+
+let resolveInput = null;
+let active = false;
+
+function escaped(text) {
+    return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
+// Always keep terminal at the latest output
+function scrollTerminal() {
+    out.scrollTop = out.scrollHeight;
+}
+
+function log(text) {
+
+    out.innerHTML +=
+        `\n<span class="ok">${escaped(text)}</span>`;
+
+    scrollTerminal();
+}
+
+function ask(label) {
+
+    return new Promise(resolve => {
+
+        out.innerHTML +=
+            `\n<span class="dim">${escaped(label)}</span>`;
+
+        scrollTerminal();
+
+        input.disabled = false;
+        send.disabled = false;
+
+        input.placeholder = 'Enter value...';
+        input.focus();
+
+        resolveInput = resolve;
+    });
+}
+
+send.onclick = () => {
+
+    if (!resolveInput) return;
+
+    const value = input.value;
+
+    input.value = '';
+    input.disabled = true;
+    send.disabled = true;
+
+    const resolve = resolveInput;
+    resolveInput = null;
+
+    out.innerHTML += `\n<span>${escaped(value)}</span>`;
+
+    scrollTerminal();
+
+    resolve(value);
+};
+
+input.addEventListener('keydown', e => {
+
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        send.click();
+    }
+
+    // Keep arrow keys available for normal text editing
+    e.stopPropagation();
+});
+
+
+/* STRING MANAGER PROGRAM */
+
+async function runProgram() {
+
+    out.innerHTML = '';
+
+    log('STRING MANAGER');
+    log('Barname Shoroo Shod.');
+
+    let str = await ask('Matn Avalie Ra Vared Konid:');
+
+    let choice = '';
+
+    while (choice !== '0') {
+
+        log('');
+        log('------------------------------');
+        log('STRING MANAGER');
+        log('');
+        log('Reshte Feli: ' + str);
+        log('');
+        log('1. Length');
+        log('2. Search');
+        log('3. Insert');
+        log('4. Delete');
+        log('5. Replace');
+        log('6. Merge');
+        log('7. Reverse');
+        log('8. UpperCase');
+        log('9. LowerCase');
+        log('0. Exit');
+        log('');
+
+        choice = await ask('Entekhab Shoma:');
+
+        switch (choice) {
+
+            case '1':
+                log('Tol-e Reshte: ' + str.length);
+                break;
+
+            case '2': {
+
+                let word = await ask('Matn Morede Nazar:');
+
+                let index = str.indexOf(word);
+
+                if (index !== -1) {
+                    log('Mahal-e Peyda Shodan: ' + index);
+                } else {
+                    log('Kalame ' + word + ' Mojood Nist!');
+                }
+
+                break;
+            }
+
+            case '3': {
+
+                let newWord = await ask('Matn Jadid:');
+
+                let index = await ask('Mahal-e Ezafe:');
+
+                str =
+                    str.slice(0, Number(index)) +
+                    newWord +
+                    str.slice(Number(index));
+
+                log('Reshte Jadid: ' + str);
+
+                break;
+            }
+
+            case '4': {
+
+                let word = await ask('Matn Morede Nazar:');
+
+                str = str.replace(word, '');
+
+                log('Reshte Jadid: ' + str);
+
+                break;
+            }
+
+            case '5': {
+
+                let oldWord = await ask('Matn Ghadimi:');
+
+                let newWord = await ask('Matn Jadid:');
+
+                str = str.replace(oldWord, newWord);
+
+                log('Reshte Jadid: ' + str);
+
+                break;
+            }
+
+            case '6': {
+
+                let secondStr = await ask('Reshte Dovom:');
+
+                str = str + secondStr;
+
+                log('Reshte Jadid: ' + str);
+
+                break;
+            }
+
+            case '7':
+
+                str = str.split('').reverse().join('');
+
+                log('Reshte Baraks: ' + str);
+
+                break;
+
+            case '8':
+
+                str = str.toUpperCase();
+
+                log('Reshte Jadid: ' + str);
+
+                break;
+
+            case '9':
+
+                str = str.toLowerCase();
+
+                log('Reshte Jadid: ' + str);
+
+                break;
+
+            case '0':
+
+                log('Barname Baste Shod!');
+
+                break;
+
+            default:
+
+                log('Entekhab Namotabar Ast!');
+        }
+    }
+
+    input.disabled = true;
+    send.disabled = true;
+    input.placeholder = 'Run again to restart...';
+}
+
+
+/* RUN BUTTON */
+
+document.getElementById('run').onclick = async () => {
+
+    if (active) return;
+
+    active = true;
+
+    try {
+        await runProgram();
+    } finally {
+        active = false;
+    }
+};
+
+show(0);
+
+</script>
+
+</body>
+</html>
